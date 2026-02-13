@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self-Affirmation</title>
+  <link rel="stylesheet" href="../css/self-affirmation.css">
+</head>
+<body>
+  <main class="app">
+    <div class="circle-container"></div>
+    <!-- Center interactive circle -->
+    <button class="center-circle" id="circleBtn" aria-label="Show affirmation">
+      <span class="circle-inner">
+        <svg class="spark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 L13.6 8.4 L20 10 L13.6 11.6 L12 18 L10.4 11.6 L4 10 L10.4 8.4 Z" />
+        </svg>
+        <strong class="cta">Tap</strong>
+        <small class="hint">for an reminder</small>
+      </span>
+    </button>
+    </div>
+
+    <!-- transient affirmation bubble -->
+    <div class="affirmation-popup" id="popup" aria-live="polite"></div>
+
+    <!-- right-edge drawer toggle -->
+    <button class="drawer-toggle" id="drawerToggle" aria-expanded="false" aria-controls="drawer">
+      <span class="chev">›</span>
+    </button>
+
+    <!-- sliding drawer -->
+    <aside class="drawer" id="drawer" role="region" aria-hidden="true">
+      <header class="drawer-header">
+        <h3>Word Collections</h3>
+        <button class="drawer-close" id="drawerClose" aria-label="Close">✕</button>
+      </header>
+
+      <div class="drawer-body">
+        <section class="word-section" data-index="0">
+          <button class="section-toggle">Motivation</button>
+          <ul class="word-list"></ul>
+        </section>
+
+        <section class="word-section" data-index="1">
+          <button class="section-toggle">Faith & Calm</button>
+          <ul class="word-list"></ul>
+        </section>
+
+        <section class="word-section" data-index="2">
+          <button class="section-toggle">Self-care</button>
+          <ul class="word-list"></ul>
+        </section>  
+      </div>
+
+
+      
+<!-- AFFIRMATION MODAL -->
+<div id="affirmationModal" class="aff-modal" aria-hidden="true">
+  <div class="aff-overlay"></div>
+  <div class="aff-content">
+    <button class="aff-back" aria-label="Close">‹</button>
+    <button class="aff-fav" aria-pressed="false" aria-label="Favorite">♥</button>
+
+    <a id="modalImageLink" href="#" target="_blank">
+      <img id="modalImage" src="../image/first-image.png" alt="Affirmation Image">
+    </a>
+
+    <h2 id="affTitle">Title</h2>
+    <p class="aff-subtitle">Subtitle goes here</p>
+
+    <div class="aff-boxes">
+      <div class="aff-box"><h3 class="box-title"></h3><p class="box-sub"></p></div>
+      <div class="aff-box"><h3 class="box-title"></h3><p class="box-sub"></p></div>
+      <div class="aff-box"><h3 class="box-title"></h3><p class="box-sub"></p></div>
+    </div>
+
+    <br>
+    <ul class="bullets-1"></ul>
+    <ul class="bullets-2"></ul>
+  </div>
+</div>
+
+
+      <footer class="drawer-footer">
+        <small>💡 Secret: Tap a word to show what is in it, tap motivation and tap these words it's tapable! </small>
+      </footer>
+    </aside>
+
+  </main>
+
+  <!-- Music Player -->
+<div id="musicPlayer" class="music-player">
+  <button id="toggleMusic">🎵 Play Music</button>
+  <audio id="bgMusic" loop>
+    <source src="music/background.mp3" type="audio/mpeg" />
+    Your browser does not support audio.
+  </audio>
+</div>
+
+  <nav class="bottom-nav">
+          <!-- Home -->
+          <a href="../index.html" class="nav-item active" aria-label="Home">
+            <svg
+              viewBox="0 0 24 24"
+              class="nav-icon"
+              fill="none"
+              stroke="currentColor"
+            >
+              <path
+                d="M3 12L12 3l9 9v9a3 3 0 0 1-3 3h-12a3 3 0 0 1-3-3v-9z"
+              ></path>
+              <path d="M9 21v-6h6v6"></path>
+            </svg>
+          </button>
+        </a>
+
+          <!-- Bottom tampon to avoid Android cut-off -->
+<div class="bottom-tampon"></div>
+
+        </nav>
+<script src="../js/self-affirmation.js"></script>
+</body>
+</html>

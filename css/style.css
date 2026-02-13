@@ -1,0 +1,438 @@
+:root {
+  --bg-deep: #06121f;
+  --moon-glow: #cfe9ff;
+  --soft-white: #e8f3ff;
+  --muted: rgba(232, 243, 255, 0.75);
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-strong: rgba(255, 255, 255, 0.12);
+  --accent: #9ad8ff;
+  --accent-soft: #7ec8f3;
+  --radius: 18px;
+
+  font-family:
+    "Montserrat",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial;
+
+  /* add to :root */
+  --card-bg-1: rgba(6, 18, 30, 0.56); /* soft dark glass */
+  --card-bg-2: rgba(6, 18, 30, 0.4); /* lighter variant for hover */
+  --card-border: rgba(207, 233, 255, 0.12);
+  --card-title: rgba(238, 249, 255, 0.96); /* near-white, easy to read */
+  --card-sub: rgba(207, 233, 255, 0.78); /* calm moonlit blue */
+  --card-shadow: 0 8px 24px rgba(3, 10, 18, 0.45);
+  --btn-ghost-border: rgba(255, 255, 255, 0.22);
+  --btn-text-dark: #03121f;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  color: var(--soft-white);
+
+  background:
+    linear-gradient(rgba(4, 12, 22, 0.65), rgba(4, 12, 22, 0.75)),
+    url("../image/homepage.jpeg") no-repeat center center;
+
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* homepage */
+.home-screen {
+  min-height: 100dvh;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.home-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #0b3b5a, #053047);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.brand-title {
+  font-weight: 700;
+}
+.brand-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Alexandria clock on the right side of the top brand */
+.tz-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  min-width: 170px;
+  margin-left: 12px;
+  text-align: right;
+  color: var(--muted);
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+}
+
+/* big time */
+.tz-clock .time-line {
+  font-size: 14px;
+  color: var(--soft-white);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* gregorian date */
+.tz-clock .date-line {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* hijri / islamic date smaller and slightly muted */
+.tz-clock .hijri-line {
+  font-size: 10px;
+  color: rgba(207, 233, 255, 0.68);
+  font-style: normal;
+  margin-top: 1px;
+}
+
+/* responsive: shrink on very small screens */
+@media (max-width: 420px) {
+  .tz-clock {
+    min-width: 120px;
+    margin-left: 8px;
+  }
+  .tz-clock .time-line {
+    font-size: 14px;
+  }
+  .tz-clock .date-line,
+  .tz-clock .hijri-line {
+    font-size: 11px;
+  }
+}
+
+/* cards */
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.card {
+  background: linear-gradient(
+    180deg,
+    var(--card-bg-1),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid var(--card-border);
+  padding: 16px;
+  border-radius: var(--radius);
+  color: var(--card-title);
+  cursor: pointer;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease;
+  box-shadow: var(--card-shadow);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  min-height: 100px;
+}
+
+.card-icon {
+  width: 30px;
+  height: 30px;
+
+  stroke-width: 1.5; /* thin & soft */
+  stroke-linecap: round; /* smooth edges */
+  stroke-linejoin: round;
+
+  color: rgba(154, 216, 255, 0.85); /* soft accent */
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+/* Gentle glow on hover */
+.card:hover .card-icon {
+  transform: scale(1.15);
+  color: #cfe9ff; /* moon glow */
+}
+
+.card:hover .card-icon {
+  transform: scale(1.3);
+}
+
+.card:hover,
+.card:focus {
+  background: linear-gradient(
+    180deg,
+    var(--card-bg-2),
+    rgba(255, 255, 255, 0.02)
+  );
+  transform: translateY(-6px);
+  box-shadow: 0 14px 34px rgba(3, 10, 18, 0.55);
+  outline: none;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--card-title);
+}
+
+/* keyboard focus for accessibility */
+.card:focus-visible {
+  box-shadow:
+    0 0 0 3px rgba(154, 216, 255, 0.12),
+    0 14px 34px rgba(3, 10, 18, 0.55);
+  border-color: rgba(154, 216, 255, 0.25);
+}
+
+/* a.card behaves exactly like button.card */
+.cards-grid a.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  min-height: 100px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: linear-gradient(
+    180deg,
+    var(--card-bg-1),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid var(--card-border);
+  color: var(--card-title);
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    background 0.22s ease;
+  text-decoration: none; /* remove underline */
+  /* keep grid placement exactly like before */
+}
+
+/* icon inside cards */
+.cards-grid a.card .card-icon {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: rgba(154, 216, 255, 0.85);
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+/* hover / glow effects */
+.cards-grid a.card:hover .card-icon {
+  transform: scale(1.3);
+  color: #cfe9ff; /* moon glow */
+}
+
+.cards-grid a.card:hover,
+.cards-grid a.card:focus {
+  background: linear-gradient(
+    180deg,
+    var(--card-bg-2),
+    rgba(255, 255, 255, 0.02)
+  );
+  transform: translateY(-6px);
+  box-shadow: 0 14px 34px rgba(3, 10, 18, 0.55);
+  outline: none;
+}
+
+/* title inside cards */
+.cards-grid a.card .card-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--card-title);
+}
+
+/* focus-visible for accessibility */
+.cards-grid a.card:focus-visible {
+  box-shadow:
+    0 0 0 3px rgba(154, 216, 255, 0.12),
+    0 14px 34px rgba(3, 10, 18, 0.55);
+  border-color: rgba(154, 216, 255, 0.25);
+}
+
+/* daily dose */
+.daily-dose {
+  padding: 16px;
+  border-radius: var(--radius);
+  background: rgba(10, 25, 45, 0.55);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(207, 233, 255, 0.2);
+}
+
+.daily-dose h3 {
+  margin: 0;
+  font-weight: 800;
+}
+.dose-text {
+  margin: 8px 0 12px;
+  color: var(--muted);
+}
+.dose-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* bottom nav */
+.bottom-nav {
+  height: 50px; /* slightly taller for better touch/click area */
+  background: rgba(255, 255, 255, 0.05); /* soft translucent overlay */
+  backdrop-filter: blur(10px); /* frosted glass effect */
+  border-radius: 20px;
+  padding: 6px 10px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-around;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); /* subtle floating shadow */
+}
+
+.nav-item {
+  flex: 1;
+  height: 40px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.nav-item:hover {
+ background: rgba(154, 211, 240, 0.15); /* soft accent glow on hover */
+  color: var(--accent);
+  transform: scale(1.05);
+}
+
+
+
+.nav-icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--muted);
+  transition: all 0.3s ease;
+}
+
+.nav-item.active .nav-icon {
+  color: var(--soft-white);
+}
+
+.nav-item:hover .nav-icon {
+  color: var(--accent);
+  transform: scale(1.2);
+}
+
+
+/* btn */
+.btn {
+  padding: 10px 16px;
+  border-radius: 28px;
+  font-weight: 700;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* small modifier for compact actions */
+.btn.small {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+/* ghost: soft outlined, readable */
+.btn.ghost {
+  background: transparent;
+  color: var(--soft-white);
+  border: 1px solid var(--btn-ghost-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+}
+.btn.ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-2px);
+}
+
+/* solid: moonlit accent pill */
+.btn.solid {
+  background: linear-gradient(135deg, var(--accent), var(--accent-soft));
+  color: var(--btn-text-dark);
+  box-shadow: 0 6px 20px rgba(154, 216, 255, 0.2);
+}
+.btn.solid:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(154, 216, 255, 0.3);
+}
+
+/* keyboard focus */
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(154, 216, 255, 0.14);
+}
+
+.content-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* pushes everything to bottom */
+  gap: 15px;
+  padding-bottom: 5px; /* optional spacing from bottom */
+}
+
+
+

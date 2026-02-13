@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valentine's Invitation</title>
+    <link rel="stylesheet" href="../css/open-this.css" />
+  </head>
+  <body>
+    <!-- Back button: place this immediately after <body> -->
+<a href="../index.html" class="back-button" aria-label="Go back">
+  <!-- Left arrow SVG -->
+  <svg viewBox="0 0 24 24" width="50" height="24" stroke="currentColor" stroke-width="4" fill="none">
+  <polyline points="17 18 7 12 17 6"></polyline>
+</svg>
+
+</a>
+
+
+
+    <div class="container">
+      
+      <div class="envelope-wrapper">
+        <div class="envelope">
+          <div class="seal"><div class="heart-icon">❤</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="badge">PROPOSAL</div>
+        <h1 class="title">Will you be my Valentine?</h1>
+        <p class="description">
+          A night under the glowing stars, where the sea meets the sky. I'd love
+          for you to be part of my horizon.
+        </p>
+        <ul class="features">
+          <li>The best man ever</li>
+          <li>Super proud of ya!</li>
+        </ul>
+        <div class="button-group">
+          <button class="btn btn-yes" onclick="openModal()">Yes</button>
+        </div>
+      </div>
+    </div>
+    <div id="memeModal" class="modal" onclick="closeModal()">
+      <div class="modal-content" onclick="event.stopPropagation()">
+        <div class="flip-card" onclick="flipCard()">
+          <div class="flip-card-inner" id="flipInner">
+            <div class="flip-card-front">
+              <img src="../image/card1.png" alt="Meme Front" />
+              <p>Click to see a surprise! ✨</p>
+            </div>
+            <div class="flip-card-back">
+              <img src="../image/card2.png" alt="Meme Back" />
+              <p>I knew you'd click😂 Anyway, remember that I do always love you for who you are 🤍</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="../js/open-this.js"></script>
+  </body>
+</html>

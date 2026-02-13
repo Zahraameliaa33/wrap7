@@ -1,0 +1,688 @@
+:root {
+  /* color palette (kept from your css1, with a few helper vars borrowed from css2) */
+  --bg-dark: #0a111a;
+  --bg-glow: #162a3d;
+  --accent-gold: #72b4da;
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --text-main: #e0e0e0;
+
+  /* css2 sizing / tone helpers for matching proportions */
+  --bg-deep: #06121f;
+  --moon-glow: #cfe9ff;
+  --soft-white: #e8f3ff;
+  --muted: rgba(232, 243, 255, 0.75);
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-strong: rgba(255, 255, 255, 0.12);
+  --accent: #9ad8ff;
+  --accent-soft: #7ec8f3;
+  --radius: 18px;
+
+  /* card variants (css2-like) */
+  --card-bg-1: rgba(6, 18, 30, 0.56);
+  --card-bg-2: rgba(6, 18, 30, 0.4);
+  --card-border: rgba(207, 233, 255, 0.12);
+  --card-title: rgba(238, 249, 255, 0.96);
+  --card-sub: rgba(207, 233, 255, 0.78);
+  --card-shadow: 0 8px 24px rgba(3, 10, 18, 0.45);
+  --btn-ghost-border: rgba(255, 255, 255, 0.22);
+  --btn-text-dark: #03121f;
+
+  /* sizing */
+  --circle-size: 150px; /* adjust for phone */
+  --popup-w: 86%;
+}
+
+/* Reset + box model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+/* Background using your provided style (keeps your aesthetic) */
+body {
+  font-family:
+    "Montserrat",
+    "Segoe UI",
+    Roboto,
+    system-ui,
+    -apple-system,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  color: var(--text-main);
+  background:
+    linear-gradient(rgba(4, 12, 22, 0.65), rgba(4, 12, 22, 0.75)),
+    url("../image/homepage.jpeg") no-repeat center center;
+  background-size: cover;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  padding: env(safe-area-inset-top) 14px env(safe-area-inset-bottom);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+
+
+/* app layout tuned for phone */
+.app {
+  width: 100%;
+  max-width: 420px;
+  margin-top: 6vh; /* center-ish on phone */
+  position: relative;
+  padding: 28px 12px;
+}
+
+/* CENTER CIRCLE */
+.center-circle {
+  --size: var(--circle-size);
+  width: 170px;
+  height: 180px;
+  border-radius: 999px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    radial-gradient(
+      circle at 30% 30%,
+      rgba(255, 255, 255, 0.04),
+      transparent 25%
+    ),
+    var(--card-bg-1);
+  box-shadow:
+    0 10px 30px rgba(2, 8, 14, 0.6),
+    0 0 28px rgba(114, 180, 218, 0.06);
+  transform-origin: center;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  overflow: visible;
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.9, 0.3, 1),
+    box-shadow 220ms;
+  touch-action: manipulation;
+}
+
+/* inner content */
+.center-circle .circle-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  padding: 8px;
+}
+.center-circle .cta {
+  font-size: 20px;
+  letter-spacing: 0.6px;
+  color: var(--card-title);
+}
+.center-circle .hint {
+  font-size: 12px;
+  color: var(--card-sub);
+}
+
+/* subtle sparkle */
+.center-circle .spark {
+  width: 36px;
+  height: 36px;
+  opacity: 0.85;
+  fill: var(--accent-gold);
+  filter: drop-shadow(0 6px 16px rgba(114, 180, 218, 0.08));
+}
+
+/* press states */
+.center-circle:active {
+  transform: scale(0.96);
+  box-shadow: 0 8px 20px rgba(2, 8, 14, 0.7);
+}
+
+.affirmation-popup {
+  position: absolute;           /* relative to .app */
+  transform: translateX(-50%);  /* horizontal center only */
+  width: 90%;
+  max-width: 380px;
+  min-height: 60px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  border-radius: 16px;
+  border: 1px solid var(--card-border);
+  padding: 12px 20px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--card-title);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease, transform 300ms cubic-bezier(0.2,0.9,0.3,1);
+  z-index: 10;
+}
+
+
+
+
+/* When showing */
+.affirmation-popup.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1); /* can add scale effect if you want */
+}
+
+
+@media (max-width:420px) { :root { --circle-size: 140px; } .affirmation-popup { top: 220px; /* Slightly higher for smaller screens */ width: 85%; } }
+
+/* DRAWER toggle on right edge */
+.drawer-toggle {
+  position: absolute;
+  right: 6px;
+  top: calc(6vh + var(--circle-size) / 2 - 18px);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    var(--card-bg-2),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid var(--card-border);
+  display: grid;
+  place-items: center;
+  transform: translateX(0);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 260ms ease,
+    right 220ms;
+  z-index: 40;
+}
+
+/* chevron */
+.drawer-toggle .chev {
+  font-size: 28px;
+  line-height: 1;
+  color: var(--muted);
+  transform: rotate(90deg); /* show as ">" */
+  transition:
+    transform 240ms ease,
+    color 160ms;
+}
+
+/* rotated when open */
+.drawer-toggle.open .chev {
+  transform: rotate(-90deg);
+  color: var(--accent-gold);
+}
+
+/* DRAWER (off-canvas) */
+.drawer {
+  position: fixed;
+  right: -100%;
+  top: 0;
+  width: min(380px, 92%);
+  height: 100vh;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 18, 30, 0.98),
+    rgba(6, 18, 30, 0.96)
+  );
+  border-left: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow: -20px 0 70px rgba(3, 10, 18, 0.6);
+  padding: calc(env(safe-area-inset-top) + 18px) 16px 36px;
+  transition: right 340ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+/* when open */
+.drawer.open {
+  right: 0;
+}
+
+/* header */
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.drawer-header h3 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--card-title);
+}
+.drawer-close {
+  background: transparent;
+  border: none;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+/* body */
+.drawer-body {
+  overflow: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* section */
+.word-section {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+  border-radius: 12px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+}
+.section-toggle {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  font-weight: 700;
+  padding: 8px 6px;
+  color: var(--card-title);
+  font-size: 15px;
+  border-radius: 8px;
+}
+.section-toggle:active {
+  transform: translateY(1px);
+}
+
+/* list hidden by default */
+.word-list {
+  list-style: none;
+  padding: 8px 6px 0;
+  margin: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 300ms ease;
+  display: block;
+}
+
+/* when open */
+.word-section.open .word-list {
+  max-height: 320px;
+}
+
+/* individual word */
+.word-list li {
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+  font-weight: 600;
+}
+.word-list li:active {
+  transform: scale(0.995);
+}
+
+/* enhanced footer for readability */
+.drawer-footer {
+  margin-top: auto;
+  color: var(--card-sub);
+  font-size: 20px;        /* slightly larger */
+  line-height: 1.5;       /* more spacing for readability */
+  text-align: center;
+  padding: 14px 8px;      /* extra padding to give breathing space */
+}
+
+/* small screens tuning */
+@media (max-width: 420px) {
+  :root {
+    --circle-size: 140px;
+  }
+  .drawer-toggle {
+    top: calc(6vh + var(--circle-size) / 2 - 20px);
+    right: 10px;
+  }
+  .affirmation-popup {
+    top: calc(var(--circle-size) + 20px);
+  }
+}
+
+/* accessibility focus */
+.center-circle:focus,
+.drawer-toggle:focus,
+.section-toggle:focus,
+.drawer-close:focus {
+  outline: 2px solid rgba(114, 180, 218, 0.18);
+  outline-offset: 3px;
+}
+
+
+/* Bottom navigation */
+.bottom-nav {
+  position: fixed;           /* stick it to viewport bottom */
+  bottom: 12px;              /* small spacing from bottom safe area */
+  left: 50%;                 /* center horizontally */
+  transform: translateX(-50%);
+  width: calc(100% - 28px);  /* leave padding from edges */
+  max-width: 420px;          /* match your app max width */
+  height: 50px;
+  
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: calc(var(--radius) + 2px);
+  padding: 6px 10px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-around;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+
+  margin-top: 0;  /* remove any previous margin */
+  z-index: 50;    /* above main content but below drawer */
+}
+
+
+.nav-item {
+  flex: 1;
+  height: 40px;
+  border-radius: 12px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  background: rgba(154, 211, 240, 0.15);
+  color: var(--accent);
+  transform: scale(1.05);
+}
+
+
+
+.nav-icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--muted);
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+.nav-item.active .nav-icon {
+  color: var(--soft-white);
+}
+.nav-item:hover .nav-icon {
+  color: var(--accent);
+  transform: scale(1.2);
+}
+
+
+
+/* FILE: css/affirmation-modal.css
+   Mobile-first, full-bleed image top, scrollable content bottom.
+*/
+
+/* FILE: css/affirmation-modal.css
+   Polished, readable, phone-first modal styles.
+*/
+
+/* quick tuning variables */
+:root {
+  --aff-padding: 18px;           /* main content padding */
+  --aff-gap: 14px;               /* vertical gap between blocks */
+  --aff-radius: 16px;
+  --aff-sheet-width: min(420px, 92%); /* shrunk from 96% to avoid edge crowding */
+  --aff-title-size: 22px;
+  --aff-sub-size: 15px;
+  --aff-base-size: 15px;
+  --aff-box-title: 15px;
+  --aff-box-sub: 14px;
+  --aff-bg: linear-gradient(180deg, rgba(6,18,30,0.98), rgba(6,18,30,0.96));
+  --muted-fg: rgba(207,233,255,0.78);
+}
+
+/* modal base (hidden by default) */
+.aff-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  display: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: inherit;
+}
+
+/* visible state */
+.aff-modal.open { display: block; }
+
+/* overlay behind sheet */
+.aff-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.60));
+  backdrop-filter: blur(6px);
+  will-change: opacity;
+}
+
+/* sheet that holds content */
+.aff-content {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--aff-sheet-width);
+  height: min(94vh, 820px);
+  max-height: 94vh;
+  background: var(--aff-bg);
+  border-radius: var(--aff-radius);
+  overflow: hidden;
+  box-shadow: 0 22px 56px rgba(1,6,12,0.65);
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+
+/* image region: prominent but balanced */
+#modalImage {
+  width: 100%;
+  height: 44vh;          /* slightly larger to feel balanced */
+  max-height: 46vh;
+  object-fit: cover;
+  display: block;
+  background: #08101a;
+}
+
+/* topbar controls placed over the image */
+.aff-back, .aff-fav {
+  position: absolute;
+  top: 14px;
+  z-index: 6;
+  height: 40px;
+  width: 40px;
+  border-radius: 10px;
+  border: none;
+  display: grid;
+  place-items: center;
+  background: rgba(4, 10, 16, 0.5); /* darker translucent for contrast */
+  color: var(--soft-white, #e8f3ff);
+  cursor: pointer;
+  font-size: 18px;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms ease, background 160ms;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+.aff-back { left: 14px; }
+.aff-fav { right: 14px; }
+.aff-back:active, .aff-fav:active { transform: translateY(1px); }
+
+/* content area (below image) — scrollable if needed */
+.aff-body {
+  padding: var(--aff-padding);
+  padding-top: calc(var(--aff-padding) + 6px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--aff-gap);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  color: var(--text-main);
+  line-height: 1.5;
+  font-size: var(--aff-base-size);
+}
+
+/* title + subtitle slightly shifted to the right */
+#affTitle {
+  margin: 10px 0 4px 15px;       /* top 10px, right 0, bottom 4px, left 8px */
+  font-size: var(--aff-title-size);
+  font-weight: 800;
+  color: var(--card-title, #eef9ff);
+  line-height: 1.08;
+  letter-spacing: 0.1px;
+}
+
+.aff-subtitle {
+  margin: 2px 0 0 15px;          /* shift subtitle same as title */
+  font-size: var(--aff-sub-size);
+  color: var(--muted-fg);
+  opacity: 0.98;
+}
+
+
+/* three info boxes (stack on small width if needed) */
+/* three info boxes (stack on small width if needed) */
+.aff-boxes {
+  display: flex;
+  flex-wrap: wrap;            /* allows stacking on narrow screens */
+  gap: 12px;
+  margin: 10px 8px 0 8px;    /* top 10px, left/right 8px, aligns with title/subtitle */
+}
+
+.aff-box {
+  flex: 1 1 100px;            /* grow, shrink, minimum width */
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 12px;
+  padding: 12px 10px;         /* inner padding */
+  border: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 6px 18px rgba(3,10,18,0.35);
+  min-width: 0;               /* prevents overflow in narrow layouts */
+  word-break: break-word;     /* prevents long text from stretching the box */
+}
+
+.box-title {
+  margin: 0 0 6px;
+  font-size: var(--aff-box-title);
+  font-weight: 700;
+  color: var(--card-title);
+}
+.box-sub {
+  margin: 0;
+  font-size: var(--aff-box-sub);
+  color: var(--muted-fg);
+  opacity: 0.95;
+}
+
+/* bullets lists — larger, spaced, readable */
+.bullets-1, .bullets-2 {
+  margin: 0;
+  padding-left: 30px;
+  font-size: 15px;
+  color: var(--muted-fg);
+}
+.bullets-1 li, .bullets-2 li {
+  margin-bottom: 8px;
+  line-height: 1.45;
+}
+
+/* comfortable bottom safe area */
+.aff-body { padding-bottom: calc(env(safe-area-inset-bottom, 12px) + 22px); }
+
+/* focus styles for accessibility */
+.aff-back:focus, .aff-fav:focus, .aff-content:focus {
+  outline: 3px solid rgba(114,180,218,0.14);
+  outline-offset: 3px;
+}
+
+/* small-screen adjustments */
+@media (max-width: 420px) {
+  .aff-content {
+    width: 100%;
+    height: 100vh;
+    max-height: 100vh;
+    border-radius: 0;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  #modalImage { height: 46vh; max-height: 46vh; }
+  .aff-back, .aff-fav { top: calc(env(safe-area-inset-top, 12px) + 6px); }
+  .aff-body { padding: calc(var(--aff-padding) + 4px); gap: 16px; }
+  .aff-boxes { gap: 10px; }
+  /* if the viewport is very narrow, stack boxes vertically for readability */
+  @supports (width: 100%) {
+    .aff-boxes { flex-wrap: wrap; }
+    .aff-box { min-width: calc(50% - 8px); } /* two-per-row fallback */
+  }
+}
+
+/* subtle entrance */
+.aff-modal.open .aff-content {
+  animation: aff-pop 220ms cubic-bezier(.2,.9,.3,1);
+}
+@keyframes aff-pop {
+  from { transform: translate(-50%, -46%) scale(.995); opacity: 0.96; }
+  to   { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+
+
+.music-player {
+  position: fixed;
+  bottom: 200px;
+  left: 15px;
+  z-index: 999;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+
+.music-player.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+
+#toggleMusic {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(154, 216, 255, 0.15);
+  color: var(--soft-white);
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.bottom-tampon {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: max(env(safe-area-inset-bottom, 16px), 50px); /* at least nav height */
+  pointer-events: none;  /* doesn’t block clicks */
+  z-index: 10;           /* below nav but above main content */
+  background: var(--bg-dark); /* matches your background */
+}
